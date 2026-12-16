@@ -53,22 +53,20 @@ const categorias = [
   </div>
 
   <ul class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4" data-revelar-cascada>
-    {
-      categorias.map((categoria) => (
-        <li class="group flex flex-col">
-          <a href={categoria.href} class="block">
-            <div class="aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-4 transition group-hover:opacity-90">
-              <Image
-                src={categoria.imagen}
-                alt={categoria.alt}
-                class="h-full w-full object-contain"
-              />
-            </div>
-            <h3 class="mt-4 text-center text-lg font-bold">{categoria.nombre}</h3>
-            <p class="mt-1 text-center font-mono text-xs text-gris-600">{categoria.descripcion}</p>
-          </a>
-        </li>
-      ))
-    }
+    {categorias.map((categoria) => (
+      <li class="group flex flex-col">
+        <a href={categoria.href} class="block">
+          <div class="aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-4 transition group-hover:opacity-90">
+            <Image
+              src={categoria.imagen}
+              alt={categoria.alt}
+              class="h-full w-full object-contain"
+            />
+          </div>
+          <h3 class="mt-4 text-center text-lg font-bold">{categoria.nombre}</h3>
+          <p class="mt-1 text-center font-mono text-xs text-gris-600">{categoria.descripcion}</p>
+        </a>
+      </li>
+    ))}
   </ul>
 </Seccion>

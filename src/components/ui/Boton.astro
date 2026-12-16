@@ -21,14 +21,12 @@ const variantes = {
 };
 ---
 
-{
-  href ? (
-    <a href={href} class:list={[base, variantes[variante]]}>
-      <slot />
-    </a>
-  ) : (
-    <button type={type} class:list={[base, variantes[variante]]}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a href={href} class:list={[base, variantes[variante]]}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={[base, variantes[variante]]}>
+    <slot />
+  </button>
+)}

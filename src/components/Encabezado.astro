@@ -43,18 +43,16 @@ const enlaces = [
 
     <nav aria-label="Principal" class="hidden md:block">
       <ul class="flex items-center gap-6 font-mono text-sm">
-        {
-          enlaces.map((enlace) => (
-            <li>
-              <a
-                href={enlace.href}
-                class="underline-offset-4 transition hover:text-gris-600 hover:underline"
-              >
-                {enlace.texto}
-              </a>
-            </li>
-          ))
-        }
+        {enlaces.map((enlace) => (
+          <li>
+            <a
+              href={enlace.href}
+              class="underline-offset-4 transition hover:text-gris-600 hover:underline"
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
         <li>
           <a
             href="/carrito"
@@ -73,23 +71,18 @@ const enlaces = [
     class="hidden border-t border-borde bg-hueso px-4 py-4 md:hidden"
   >
     <ul class="flex flex-col gap-3 font-mono text-sm">
-      {
-        enlaces.map((enlace) => (
-          <li>
-            <a
-              href={enlace.href}
-              class="block rounded-lg px-2 py-1.5 transition hover:bg-hueso-claro"
-            >
-              {enlace.texto}
-            </a>
-          </li>
-        ))
-      }
+      {enlaces.map((enlace) => (
+        <li>
+          <a
+            href={enlace.href}
+            class="block rounded-lg px-2 py-1.5 transition hover:bg-hueso-claro"
+          >
+            {enlace.texto}
+          </a>
+        </li>
+      ))}
       <li>
-        <a
-          href="/carrito"
-          class="block rounded-lg bg-acento px-2 py-1.5 font-bold text-tinta"
-        >
+        <a href="/carrito" class="block rounded-lg bg-acento px-2 py-1.5 font-bold text-tinta">
           Carrito (<span data-contador-carrito>0</span>)
         </a>
       </li>

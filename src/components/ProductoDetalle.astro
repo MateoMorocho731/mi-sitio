@@ -36,19 +36,17 @@ const catalogoSerializable = PRODUCTOS.map((p) => ({
     <!-- Galería izquierda -->
     <div class="flex flex-col-reverse gap-4 md:flex-row">
       <div class="grid grid-cols-4 gap-3 md:flex md:w-24 md:flex-col">
-        {
-          galeria.slice(0, 4).map((item) => (
-            <button
-              type="button"
-              data-miniatura
-              data-src={item.imagen.src}
-              data-alt={item.alt}
-              class="aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-2 transition hover:opacity-80"
-            >
-              <Image src={item.imagen} alt={item.alt} class="h-full w-full object-contain" />
-            </button>
-          ))
-        }
+        {galeria.slice(0, 4).map((item) => (
+          <button
+            type="button"
+            data-miniatura
+            data-src={item.imagen.src}
+            data-alt={item.alt}
+            class="aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-2 transition hover:opacity-80"
+          >
+            <Image src={item.imagen} alt={item.alt} class="h-full w-full object-contain" />
+          </button>
+        ))}
       </div>
 
       <div class="flex-1 overflow-hidden rounded-lg border border-borde bg-hueso-claro p-6">
@@ -68,7 +66,9 @@ const catalogoSerializable = PRODUCTOS.map((p) => ({
           Playera Logo Tee
         </h1>
         <div class="mt-3 flex items-center gap-4">
-          <p id="producto-precio" class="font-sans text-2xl font-bold">$38.00</p>
+          <p id="producto-precio" class="font-sans text-2xl font-bold">
+            $38.00
+          </p>
           <p class="font-mono text-sm text-gris-600">★★★★★ (4.8)</p>
         </div>
         <p id="producto-descripcion" class="mt-4 font-mono text-base text-tinta">
@@ -80,20 +80,18 @@ const catalogoSerializable = PRODUCTOS.map((p) => ({
       <div>
         <p class="font-mono text-xs font-bold uppercase">Tallas</p>
         <div id="selector-tallas" class="mt-3 flex flex-wrap gap-3">
-          {
-            ["S", "M", "L", "XL"].map((talla, i) => (
-              <button
-                type="button"
-                data-talla={talla}
-                class:list={[
-                  "rounded-lg border border-borde px-4 py-2 font-mono text-sm font-bold transition",
-                  i === 1 ? "bg-acento text-tinta" : "bg-hueso text-tinta hover:bg-hueso-claro",
-                ]}
-              >
-                {talla}
-              </button>
-            ))
-          }
+          {["S", "M", "L", "XL"].map((talla, i) => (
+            <button
+              type="button"
+              data-talla={talla}
+              class:list={[
+                "rounded-lg border border-borde px-4 py-2 font-mono text-sm font-bold transition",
+                i === 1 ? "bg-acento text-tinta" : "bg-hueso text-tinta hover:bg-hueso-claro",
+              ]}
+            >
+              {talla}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -108,7 +106,9 @@ const catalogoSerializable = PRODUCTOS.map((p) => ({
           >
             -
           </button>
-          <span id="cantidad-valor" class="px-5 py-2 font-mono text-sm font-bold">1</span>
+          <span id="cantidad-valor" class="px-5 py-2 font-mono text-sm font-bold">
+            1
+          </span>
           <button
             id="btn-mas"
             type="button"
@@ -134,7 +134,9 @@ const catalogoSerializable = PRODUCTOS.map((p) => ({
           class="hidden items-center justify-between gap-4 rounded-lg border border-borde bg-acento-oscuro px-4 py-3 font-mono text-xs font-bold text-tinta"
         >
           <span id="confirmacion-detalle-texto">Agregado al carrito.</span>
-          <a href="/carrito" class="underline underline-offset-4">Ir al carrito →</a>
+          <a href="/carrito" class="underline underline-offset-4">
+            Ir al carrito →
+          </a>
         </div>
       </div>
 
@@ -146,9 +148,9 @@ const catalogoSerializable = PRODUCTOS.map((p) => ({
           </summary>
           <div class="mt-3 space-y-2 font-mono text-xs leading-relaxed text-tinta">
             <p>
-              La DISTRICT Logo Tee es una camiseta masculina de estilo urbano, diseñada para
-              quienes buscan comodidad y personalidad en sus outfits. Cuenta con un corte oversized y
-              un diseño minimalista con el logotipo de DISTRICT.
+              La DISTRICT Logo Tee es una camiseta masculina de estilo urbano, diseñada para quienes
+              buscan comodidad y personalidad en sus outfits. Cuenta con un corte oversized y un
+              diseño minimalista con el logotipo de DISTRICT.
             </p>
             <ul class="list-disc pl-5">
               <li>Material: algodón.</li>
@@ -188,7 +190,10 @@ const catalogoSerializable = PRODUCTOS.map((p) => ({
               <li>L: talla grande.</li>
               <li>XL: talla extra grande.</li>
             </ul>
-            <p>Recomendamos revisar las medidas específicas de cada prenda antes de realizar la compra.</p>
+            <p>
+              Recomendamos revisar las medidas específicas de cada prenda antes de realizar la
+              compra.
+            </p>
           </div>
         </details>
       </div>

@@ -36,15 +36,13 @@ const gruposCategorias = [
 
   <!-- Categorías rápidas -->
   <div class="mt-8 grid gap-4 md:grid-cols-3" data-revelar-cascada>
-    {
-      gruposCategorias.map((grupo) => (
-        <div class="rounded-lg border border-borde bg-hueso-claro p-5">
-          <h2 class="text-lg font-bold">{grupo.nombre}</h2>
-          <p class="mt-1 font-mono text-xs text-tinta">{grupo.descripcion}</p>
-          <p class="mt-3 font-mono text-xs text-gris-600">{grupo.items.join(" · ")}</p>
-        </div>
-      ))
-    }
+    {gruposCategorias.map((grupo) => (
+      <div class="rounded-lg border border-borde bg-hueso-claro p-5">
+        <h2 class="text-lg font-bold">{grupo.nombre}</h2>
+        <p class="mt-1 font-mono text-xs text-tinta">{grupo.descripcion}</p>
+        <p class="mt-3 font-mono text-xs text-gris-600">{grupo.items.join(" · ")}</p>
+      </div>
+    ))}
   </div>
 
   <!-- Barra móvil de filtros + ordenar -->
@@ -75,9 +73,14 @@ const gruposCategorias = [
     </label>
   </div>
 
-  <div id="aviso-carrito" class="mt-4 hidden items-center justify-between gap-4 rounded-lg border border-borde bg-acento-oscuro px-4 py-3 font-mono text-xs font-bold text-tinta">
+  <div
+    id="aviso-carrito"
+    class="mt-4 hidden items-center justify-between gap-4 rounded-lg border border-borde bg-acento-oscuro px-4 py-3 font-mono text-xs font-bold text-tinta"
+  >
     <span id="aviso-carrito-texto">Producto agregado al carrito.</span>
-    <a href="/carrito" class="underline underline-offset-4">Ir al carrito →</a>
+    <a href="/carrito" class="underline underline-offset-4">
+      Ir al carrito →
+    </a>
   </div>
 
   <div class="mt-6 grid gap-8 lg:grid-cols-4">
@@ -155,61 +158,59 @@ const gruposCategorias = [
       class="grid grid-cols-2 gap-6 lg:col-span-3 lg:grid-cols-4"
       data-revelar-cascada
     >
-      {
-        PRODUCTOS.map((producto) => (
-          <li
-            class="flex flex-col justify-between rounded-lg border border-borde bg-hueso p-4"
-            data-producto-card
-            data-id={producto.id}
-            data-categoria={producto.categoria}
-            data-subcategoria={producto.subcategoria}
-            data-colecciones={producto.colecciones.join(",")}
-            data-tallas={producto.tallas.join(",")}
-            data-precio={producto.precio}
-            data-reciente={producto.reciente}
-            data-vendido={producto.vendido}
-          >
-            <div>
-              <a
-                href={`/producto/playera-logo-tee?id=${producto.id}`}
-                class="block aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-3"
-              >
-                <Image
-                  src={producto.imagen}
-                  alt={producto.alt}
-                  class="h-full w-full object-contain"
-                />
-              </a>
+      {PRODUCTOS.map((producto) => (
+        <li
+          class="flex flex-col justify-between rounded-lg border border-borde bg-hueso p-4"
+          data-producto-card
+          data-id={producto.id}
+          data-categoria={producto.categoria}
+          data-subcategoria={producto.subcategoria}
+          data-colecciones={producto.colecciones.join(",")}
+          data-tallas={producto.tallas.join(",")}
+          data-precio={producto.precio}
+          data-reciente={producto.reciente}
+          data-vendido={producto.vendido}
+        >
+          <div>
+            <a
+              href={`/producto/playera-logo-tee?id=${producto.id}`}
+              class="block aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-3"
+            >
+              <Image
+                src={producto.imagen}
+                alt={producto.alt}
+                class="h-full w-full object-contain"
+              />
+            </a>
 
-              <h3 class="mt-4 text-base font-bold">{producto.nombre}</h3>
-              <p class="mt-1 font-mono text-xs text-gris-600">{producto.descripcionCorta}</p>
-              <p class="mt-3 font-sans text-lg font-bold">${producto.precio.toFixed(2)}</p>
-            </div>
+            <h3 class="mt-4 text-base font-bold">{producto.nombre}</h3>
+            <p class="mt-1 font-mono text-xs text-gris-600">{producto.descripcionCorta}</p>
+            <p class="mt-3 font-sans text-lg font-bold">${producto.precio.toFixed(2)}</p>
+          </div>
 
-            <div class="mt-4 flex flex-col gap-2">
-              <a
-                href={`/producto/playera-logo-tee?id=${producto.id}`}
-                class="rounded-lg border border-borde bg-hueso px-3 py-2 text-center font-sans text-xs font-bold text-tinta uppercase transition hover:bg-hueso-claro"
-              >
-                Ver producto
-              </a>
+          <div class="mt-4 flex flex-col gap-2">
+            <a
+              href={`/producto/playera-logo-tee?id=${producto.id}`}
+              class="rounded-lg border border-borde bg-hueso px-3 py-2 text-center font-sans text-xs font-bold text-tinta uppercase transition hover:bg-hueso-claro"
+            >
+              Ver producto
+            </a>
 
-              <button
-                type="button"
-                data-btn-agregar
-                data-id={producto.id}
-                data-nombre={producto.nombre}
-                data-precio={producto.precio}
-                data-imagen={producto.imagen.src}
-                data-alt={producto.alt}
-                class="rounded-lg border border-borde bg-acento px-3 py-2 font-sans text-xs font-bold text-tinta uppercase transition hover:bg-acento-oscuro"
-              >
-                Agregar al carrito
-              </button>
-            </div>
-          </li>
-        ))
-      }
+            <button
+              type="button"
+              data-btn-agregar
+              data-id={producto.id}
+              data-nombre={producto.nombre}
+              data-precio={producto.precio}
+              data-imagen={producto.imagen.src}
+              data-alt={producto.alt}
+              class="rounded-lg border border-borde bg-acento px-3 py-2 font-sans text-xs font-bold text-tinta uppercase transition hover:bg-acento-oscuro"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </li>
+      ))}
     </ul>
   </div>
 </Seccion>

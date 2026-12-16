@@ -66,14 +66,12 @@ const valores = [
     <div class="space-y-4">
       <h2 class="text-2xl font-bold">Nuestros valores</h2>
       <ul class="space-y-4">
-        {
-          valores.map((valor) => (
-            <li class="rounded-lg border border-borde bg-hueso p-5">
-              <h3 class="text-lg font-bold">{valor.titulo}</h3>
-              <p class="mt-1 font-mono text-sm text-gris-600">{valor.texto}</p>
-            </li>
-          ))
-        }
+        {valores.map((valor) => (
+          <li class="rounded-lg border border-borde bg-hueso p-5">
+            <h3 class="text-lg font-bold">{valor.titulo}</h3>
+            <p class="mt-1 font-mono text-sm text-gris-600">{valor.texto}</p>
+          </li>
+        ))}
       </ul>
     </div>
   </div>

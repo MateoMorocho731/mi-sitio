@@ -33,9 +33,7 @@ export function guardarCarrito(items: ItemCarrito[]): void {
 
 export function agregarAlCarrito(nuevo: ItemCarrito): void {
   const actual = leerCarrito();
-  const indice = actual.findIndex(
-    (item) => item.id === nuevo.id && item.talla === nuevo.talla
-  );
+  const indice = actual.findIndex((item) => item.id === nuevo.id && item.talla === nuevo.talla);
 
   if (indice >= 0) {
     actual[indice].cantidad += nuevo.cantidad;
