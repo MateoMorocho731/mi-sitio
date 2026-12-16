@@ -1,0 +1,67 @@
+---
+/*
+  Layout base de DISTRICT.
+*/
+import "../styles/global.css";
+import Encabezado from "../components/Encabezado.astro";
+import PiePagina from "../components/PiePagina.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "DISTRICT es una marca de streetwear masculino con prendas urbanas, modernas y cómodas para expresar tu estilo y personalidad.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/jpeg" href="/Logo.jpeg" />
+    <link
+      rel="preload"
+      href="/fonts/Titulos.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <title>{title}</title>
+
+    <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("animar");
+      }
+    </script>
+  </head>
+
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#contenido"
+      class="sr-only bg-acento px-4 py-2 font-mono text-sm font-bold text-tinta focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
+    >
+      Saltar al contenido
+    </a>
+
+    <Encabezado />
+
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+
+    <PiePagina />
+
+    <script>
+      import { iniciarAnimaciones } from "../scripts/animaciones";
+
+      iniciarAnimaciones();
+    </script>
+  </body>
+</html>

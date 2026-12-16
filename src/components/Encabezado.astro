@@ -1,0 +1,124 @@
+---
+/*
+  Encabezado fijo de DISTRICT con contador de carrito en tiempo real.
+*/
+
+const enlaces = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Tienda", href: "/tienda" },
+  { texto: "Nuevas colecciones", href: "/nuevas-colecciones" },
+  { texto: "Sobre District", href: "/sobre-district" },
+  { texto: "Contacto", href: "/contacto" },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-borde bg-hueso">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a
+      href="/"
+      class="font-sans text-lg font-bold tracking-widest text-tinta uppercase"
+      aria-label="DISTRICT, marca de ropa masculina streetwear"
+    >
+      DISTRICT®
+    </a>
+
+    <div class="flex items-center gap-3 md:hidden">
+      <a
+        href="/carrito"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-borde bg-acento px-3 py-1.5 font-mono text-xs font-bold text-tinta"
+      >
+        Carrito (<span data-contador-carrito>0</span>)
+      </a>
+
+      <button
+        id="boton-menu"
+        type="button"
+        class="rounded-lg border border-borde px-3 py-2 font-sans text-xs font-bold tracking-wider uppercase"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+      >
+        Menú
+      </button>
+    </div>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-6 font-mono text-sm">
+        {
+          enlaces.map((enlace) => (
+            <li>
+              <a
+                href={enlace.href}
+                class="underline-offset-4 transition hover:text-gris-600 hover:underline"
+              >
+                {enlace.texto}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/carrito"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-borde bg-acento px-3 py-1.5 font-bold text-tinta transition hover:bg-acento-oscuro"
+          >
+            Carrito (<span data-contador-carrito>0</span>)
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <nav
+    id="menu-movil"
+    aria-label="Menú móvil"
+    class="hidden border-t border-borde bg-hueso px-4 py-4 md:hidden"
+  >
+    <ul class="flex flex-col gap-3 font-mono text-sm">
+      {
+        enlaces.map((enlace) => (
+          <li>
+            <a
+              href={enlace.href}
+              class="block rounded-lg px-2 py-1.5 transition hover:bg-hueso-claro"
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href="/carrito"
+          class="block rounded-lg bg-acento px-2 py-1.5 font-bold text-tinta"
+        >
+          Carrito (<span data-contador-carrito>0</span>)
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  import { contarArticulos } from "../scripts/carrito";
+
+  const boton = document.getElementById("boton-menu");
+  const menu = document.getElementById("menu-movil");
+
+  if (boton && menu) {
+    boton.addEventListener("click", () => {
+      const abierto = boton.getAttribute("aria-expanded") === "true";
+      boton.setAttribute("aria-expanded", String(!abierto));
+      menu.classList.toggle("hidden");
+    });
+  }
+
+  function actualizarContadores() {
+    const total = contarArticulos();
+    document.querySelectorAll("[data-contador-carrito]").forEach((el) => {
+      el.textContent = String(total);
+    });
+  }
+
+  actualizarContadores();
+  window.addEventListener("district:carrito", actualizarContadores);
+  window.addEventListener("storage", actualizarContadores);
+</script>

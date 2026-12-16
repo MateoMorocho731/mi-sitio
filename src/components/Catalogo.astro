@@ -1,0 +1,327 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import { PRODUCTOS } from "../datos/productos";
+
+const gruposCategorias = [
+  {
+    nombre: "1. Ropa",
+    filtro: "Ropa",
+    descripcion: "Prendas esenciales para construir un estilo urbano y auténtico.",
+    items: ["Playeras", "Hoodies y sudaderas", "Pantalones", "Chaquetas"],
+  },
+  {
+    nombre: "2. Accesorios",
+    filtro: "Accesorios",
+    descripcion: "Complementa tus outfits con detalles que marcan la diferencia.",
+    items: ["Gorras", "Bolsos", "Accesorios urbanos"],
+  },
+  {
+    nombre: "3. Lifestyle",
+    filtro: "Lifestyle",
+    descripcion: "Prendas y complementos inspirados en la cultura streetwear.",
+    items: ["Colecciones especiales", "Ediciones limitadas"],
+  },
+];
+---
+
+<Seccion id="catalogo" etiqueta="Catálogo">
+  <div class="flex flex-col gap-4 border-b border-borde pb-8" data-revelar>
+    <h1 class="text-4xl font-bold tracking-tight md:text-6xl">SHOP ALL</h1>
+    <p class="max-w-2xl font-mono text-base text-gris-600">
+      Explora nuestra colección de ropa masculina y encuentra las prendas que se adaptan a tu
+      estilo. Diseños urbanos, comodidad y personalidad en cada detalle.
+    </p>
+  </div>
+
+  <!-- Categorías rápidas -->
+  <div class="mt-8 grid gap-4 md:grid-cols-3" data-revelar-cascada>
+    {
+      gruposCategorias.map((grupo) => (
+        <div class="rounded-lg border border-borde bg-hueso-claro p-5">
+          <h2 class="text-lg font-bold">{grupo.nombre}</h2>
+          <p class="mt-1 font-mono text-xs text-tinta">{grupo.descripcion}</p>
+          <p class="mt-3 font-mono text-xs text-gris-600">{grupo.items.join(" · ")}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Barra móvil de filtros + ordenar -->
+  <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
+    <button
+      id="toggle-filtros"
+      type="button"
+      class="rounded-lg border border-borde bg-hueso-claro px-4 py-2 font-sans text-xs font-bold uppercase lg:hidden"
+    >
+      Filtros
+    </button>
+
+    <p id="conteo-resultados" class="font-mono text-xs text-gris-600">
+      Mostrando {PRODUCTOS.length} productos
+    </p>
+
+    <label class="flex items-center gap-2 font-mono text-xs">
+      <span>Ordenar por:</span>
+      <select
+        id="ordenar-productos"
+        class="rounded-lg border border-borde bg-hueso px-3 py-2 font-mono text-xs text-tinta"
+      >
+        <option value="recientes">Más recientes</option>
+        <option value="vendidos">Más vendidos</option>
+        <option value="precio-asc">Precio menor a mayor</option>
+        <option value="precio-desc">Precio mayor a menor</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="aviso-carrito" class="mt-4 hidden items-center justify-between gap-4 rounded-lg border border-borde bg-acento-oscuro px-4 py-3 font-mono text-xs font-bold text-tinta">
+    <span id="aviso-carrito-texto">Producto agregado al carrito.</span>
+    <a href="/carrito" class="underline underline-offset-4">Ir al carrito →</a>
+  </div>
+
+  <div class="mt-6 grid gap-8 lg:grid-cols-4">
+    <!-- Columna de filtros -->
+    <aside
+      id="panel-filtros"
+      class="hidden space-y-6 rounded-lg border border-borde bg-hueso p-5 lg:block"
+    >
+      <div>
+        <h3 class="text-sm font-bold uppercase">Categoría</h3>
+        <div class="mt-3 flex flex-col gap-2 font-mono text-xs">
+          <select
+            id="filtro-categoria"
+            class="rounded-lg border border-borde bg-hueso px-3 py-2 text-tinta"
+          >
+            <option value="todas">Todas</option>
+            <option value="Ropa">Ropa</option>
+            <option value="Accesorios">Accesorios</option>
+            <option value="Playeras">Playeras</option>
+            <option value="Hoodies">Hoodies</option>
+            <option value="Pantalones">Pantalones</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase">Talla</h3>
+        <select
+          id="filtro-talla"
+          class="mt-3 w-full rounded-lg border border-borde bg-hueso px-3 py-2 font-mono text-xs text-tinta"
+        >
+          <option value="todas">Todas las tallas</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase">Precio</h3>
+        <select
+          id="filtro-precio"
+          class="mt-3 w-full rounded-lg border border-borde bg-hueso px-3 py-2 font-mono text-xs text-tinta"
+        >
+          <option value="todos">Cualquier precio</option>
+          <option value="40">Hasta $40.00</option>
+          <option value="60">Hasta $60.00</option>
+          <option value="100">Hasta $100.00</option>
+        </select>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase">Color</h3>
+        <p class="mt-2 font-mono text-xs text-gris-600">Negro (disponible en toda la línea)</p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase">Disponibilidad</h3>
+        <p class="mt-2 font-mono text-xs text-gris-600">En stock</p>
+      </div>
+
+      <button
+        id="limpiar-filtros"
+        type="button"
+        class="w-full rounded-lg border border-borde bg-hueso-claro px-4 py-2 font-sans text-xs font-bold uppercase transition hover:opacity-80"
+      >
+        Limpiar filtros
+      </button>
+    </aside>
+
+    <!-- Grilla de productos -->
+    <ul
+      id="lista-productos"
+      class="grid grid-cols-2 gap-6 lg:col-span-3 lg:grid-cols-4"
+      data-revelar-cascada
+    >
+      {
+        PRODUCTOS.map((producto) => (
+          <li
+            class="flex flex-col justify-between rounded-lg border border-borde bg-hueso p-4"
+            data-producto-card
+            data-id={producto.id}
+            data-categoria={producto.categoria}
+            data-subcategoria={producto.subcategoria}
+            data-colecciones={producto.colecciones.join(",")}
+            data-tallas={producto.tallas.join(",")}
+            data-precio={producto.precio}
+            data-reciente={producto.reciente}
+            data-vendido={producto.vendido}
+          >
+            <div>
+              <a
+                href={`/producto/playera-logo-tee?id=${producto.id}`}
+                class="block aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-3"
+              >
+                <Image
+                  src={producto.imagen}
+                  alt={producto.alt}
+                  class="h-full w-full object-contain"
+                />
+              </a>
+
+              <h3 class="mt-4 text-base font-bold">{producto.nombre}</h3>
+              <p class="mt-1 font-mono text-xs text-gris-600">{producto.descripcionCorta}</p>
+              <p class="mt-3 font-sans text-lg font-bold">${producto.precio.toFixed(2)}</p>
+            </div>
+
+            <div class="mt-4 flex flex-col gap-2">
+              <a
+                href={`/producto/playera-logo-tee?id=${producto.id}`}
+                class="rounded-lg border border-borde bg-hueso px-3 py-2 text-center font-sans text-xs font-bold text-tinta uppercase transition hover:bg-hueso-claro"
+              >
+                Ver producto
+              </a>
+
+              <button
+                type="button"
+                data-btn-agregar
+                data-id={producto.id}
+                data-nombre={producto.nombre}
+                data-precio={producto.precio}
+                data-imagen={producto.imagen.src}
+                data-alt={producto.alt}
+                class="rounded-lg border border-borde bg-acento px-3 py-2 font-sans text-xs font-bold text-tinta uppercase transition hover:bg-acento-oscuro"
+              >
+                Agregar al carrito
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Seccion>
+
+<script>
+  import { agregarAlCarrito } from "../scripts/carrito";
+
+  const toggleFiltros = document.getElementById("toggle-filtros");
+  const panelFiltros = document.getElementById("panel-filtros");
+  const selectCategoria = document.getElementById("filtro-categoria") as HTMLSelectElement | null;
+  const selectTalla = document.getElementById("filtro-talla") as HTMLSelectElement | null;
+  const selectPrecio = document.getElementById("filtro-precio") as HTMLSelectElement | null;
+  const selectOrden = document.getElementById("ordenar-productos") as HTMLSelectElement | null;
+  const btnLimpiar = document.getElementById("limpiar-filtros");
+  const lista = document.getElementById("lista-productos");
+  const conteo = document.getElementById("conteo-resultados");
+  const aviso = document.getElementById("aviso-carrito");
+  const avisoTexto = document.getElementById("aviso-carrito-texto");
+
+  if (toggleFiltros && panelFiltros) {
+    toggleFiltros.addEventListener("click", () => {
+      panelFiltros.classList.toggle("hidden");
+    });
+  }
+
+  let filtroColeccion = "";
+  const params = new URLSearchParams(window.location.search);
+  const subParam = params.get("subcategoria");
+  const colParam = params.get("coleccion");
+
+  if (subParam && selectCategoria) {
+    selectCategoria.value = subParam;
+  }
+  if (colParam) {
+    filtroColeccion = colParam;
+  }
+
+  function aplicarFiltros() {
+    if (!lista) return;
+    const cards = Array.from(lista.querySelectorAll("[data-producto-card]")) as HTMLElement[];
+
+    const cat = selectCategoria?.value ?? "todas";
+    const talla = selectTalla?.value ?? "todas";
+    const precioMax = selectPrecio?.value === "todos" ? Infinity : Number(selectPrecio?.value);
+    const orden = selectOrden?.value ?? "recientes";
+
+    let visibles = 0;
+
+    cards.forEach((card) => {
+      const cCat = card.dataset.categoria ?? "";
+      const cSub = card.dataset.subcategoria ?? "";
+      const cCols = (card.dataset.colecciones ?? "").split(",");
+      const cTallas = (card.dataset.tallas ?? "").split(",");
+      const cPrecio = Number(card.dataset.precio ?? 0);
+
+      const coincideCat = cat === "todas" || cCat === cat || cSub === cat;
+      const coincideCol = !filtroColeccion || cCols.includes(filtroColeccion);
+      const coincideTalla = talla === "todas" || cTallas.includes(talla);
+      const coincidePrecio = cPrecio <= precioMax;
+
+      const mostrar = coincideCat && coincideCol && coincideTalla && coincidePrecio;
+      card.classList.toggle("hidden", !mostrar);
+      if (mostrar) visibles += 1;
+    });
+
+    cards.sort((a, b) => {
+      if (orden === "precio-asc") return Number(a.dataset.precio) - Number(b.dataset.precio);
+      if (orden === "precio-desc") return Number(b.dataset.precio) - Number(a.dataset.precio);
+      if (orden === "vendidos") return Number(a.dataset.vendido) - Number(b.dataset.vendido);
+      return Number(a.dataset.reciente) - Number(b.dataset.reciente);
+    });
+
+    cards.forEach((card) => lista.appendChild(card));
+
+    if (conteo) {
+      conteo.textContent = `Mostrando ${visibles} ${visibles === 1 ? "producto" : "productos"}`;
+    }
+  }
+
+  [selectCategoria, selectTalla, selectPrecio, selectOrden].forEach((el) => {
+    el?.addEventListener("change", aplicarFiltros);
+  });
+
+  btnLimpiar?.addEventListener("click", () => {
+    if (selectCategoria) selectCategoria.value = "todas";
+    if (selectTalla) selectTalla.value = "todas";
+    if (selectPrecio) selectPrecio.value = "todos";
+    if (selectOrden) selectOrden.value = "recientes";
+    filtroColeccion = "";
+    aplicarFiltros();
+  });
+
+  document.querySelectorAll("[data-btn-agregar]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const el = btn as HTMLElement;
+      agregarAlCarrito({
+        id: el.dataset.id ?? "",
+        nombre: el.dataset.nombre ?? "",
+        precio: Number(el.dataset.precio ?? 0),
+        talla: "M",
+        cantidad: 1,
+        imagenSrc: el.dataset.imagen ?? "",
+        alt: el.dataset.alt ?? "",
+      });
+
+      if (aviso && avisoTexto) {
+        avisoTexto.textContent = `${el.dataset.nombre} (Talla M) agregado al carrito.`;
+        aviso.classList.remove("hidden");
+        aviso.classList.add("flex");
+      }
+    });
+  });
+
+  aplicarFiltros();
+</script>

@@ -1,0 +1,46 @@
+---
+/*
+  Portada de Inicio: único <h1> del sitio, fotografía editorial y botón a /nuevas-colecciones.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import portadaImg from "../assets/portada-district.jpg";
+---
+
+<section id="inicio" class="border-b border-borde bg-tinta text-hueso">
+  <div class="relative mx-auto max-w-7xl overflow-hidden px-4 py-16 sm:px-6 md:py-24">
+    <div class="grid items-center gap-8 md:grid-cols-2">
+      <div class="space-y-6" data-revelar>
+        <p class="font-mono text-xs tracking-widest text-hueso-claro uppercase">
+          DISTRICT®
+        </p>
+
+        <h1 class="text-5xl leading-none font-bold tracking-tight md:text-7xl">
+          OWN YOUR <span class="bg-acento px-2 text-tinta">DISTRICT.</span>
+        </h1>
+
+        <p class="max-w-lg font-mono text-base text-hueso-claro md:text-lg">
+          DISTRICT es una marca de ropa masculina especializada en streetwear, que ofrece prendas
+          urbanas, modernas y cómodas para expresar la personalidad a través de la moda.
+        </p>
+
+        <div class="pt-2">
+          <Boton href="/nuevas-colecciones">Explorar colección →</Boton>
+        </div>
+
+        <div class="flex items-center justify-between pt-6 font-mono text-sm text-hueso-claro">
+          <span>01 — 03</span>
+          <span>← →</span>
+        </div>
+      </div>
+
+      <div data-revelar>
+        <Image
+          src={portadaImg}
+          alt="Modelo masculino con gafas de sol y hoodie negro DISTRICT en un entorno urbano"
+          class="w-full rounded-lg border border-borde object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

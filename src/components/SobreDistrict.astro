@@ -1,0 +1,29 @@
+---
+/*
+  Sección SobreDistrict de Inicio: bloque morado y fotografía de campaña 50/50 en computadora.
+*/
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+import campanaImg from "../assets/campana-district.jpg";
+---
+
+<Seccion id="sobre-district">
+  <div class="grid overflow-hidden rounded-lg border border-borde md:grid-cols-2" data-revelar>
+    <div class="flex flex-col justify-center gap-6 bg-borde p-8 text-hueso md:p-12">
+      <h2 class="text-3xl font-bold tracking-tight md:text-5xl">DISTRICT®</h2>
+      <p class="font-mono text-base md:text-lg">Más que ropa, una actitud.</p>
+      <div class="pt-2">
+        <Boton href="/sobre-district">Conoce más →</Boton>
+      </div>
+    </div>
+
+    <div class="h-full">
+      <Image
+        src={campanaImg}
+        alt="Modelo masculino de espaldas usando una camiseta blanca oversized con diseño gráfico urbano"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+</Seccion>

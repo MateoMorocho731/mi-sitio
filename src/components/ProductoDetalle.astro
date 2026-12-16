@@ -1,0 +1,279 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import { PRODUCTOS } from "../datos/productos";
+import playeraImg from "../assets/playera.jpg";
+import hoodieImg from "../assets/hoodie.jpg";
+import pantalonImg from "../assets/pantalon.jpg";
+import gorraImg from "../assets/gorra.jpg";
+import campanaImg from "../assets/campana-district.jpg";
+
+const galeria = [
+  { imagen: playeraImg, alt: "Camiseta negra DISTRICT Logo Tee vista frontal" },
+  { imagen: campanaImg, alt: "Vista posterior de la camiseta negra DISTRICT" },
+  { imagen: hoodieImg, alt: "Detalle del logotipo DISTRICT en la camiseta" },
+  { imagen: pantalonImg, alt: "Modelo masculino usando la camiseta DISTRICT" },
+  { imagen: gorraImg, alt: "Vista lateral de la camiseta oversized DISTRICT" },
+];
+
+const catalogoSerializable = PRODUCTOS.map((p) => ({
+  id: p.id,
+  nombre: p.nombre === "DISTRICT Logo Tee" ? "Playera Logo Tee" : p.nombre,
+  precio: p.precio,
+  descripcion: p.descripcionLarga,
+  tallas: p.tallas,
+  imagenSrc: p.imagen.src,
+  alt: p.alt,
+}));
+---
+
+<Seccion id="producto-detalle" etiqueta="Producto">
+  <div
+    id="detalle-wrapper"
+    data-catalogo={JSON.stringify(catalogoSerializable)}
+    class="grid gap-10 md:grid-cols-2"
+  >
+    <!-- Galería izquierda -->
+    <div class="flex flex-col-reverse gap-4 md:flex-row">
+      <div class="grid grid-cols-4 gap-3 md:flex md:w-24 md:flex-col">
+        {
+          galeria.slice(0, 4).map((item) => (
+            <button
+              type="button"
+              data-miniatura
+              data-src={item.imagen.src}
+              data-alt={item.alt}
+              class="aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-2 transition hover:opacity-80"
+            >
+              <Image src={item.imagen} alt={item.alt} class="h-full w-full object-contain" />
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="flex-1 overflow-hidden rounded-lg border border-borde bg-hueso-claro p-6">
+        <img
+          id="imagen-principal"
+          src={galeria[0].imagen.src}
+          alt={galeria[0].alt}
+          class="aspect-square w-full object-contain"
+        />
+      </div>
+    </div>
+
+    <!-- Información derecha -->
+    <div class="space-y-6">
+      <div>
+        <h1 id="producto-nombre" class="text-3xl font-bold tracking-tight md:text-5xl">
+          Playera Logo Tee
+        </h1>
+        <div class="mt-3 flex items-center gap-4">
+          <p id="producto-precio" class="font-sans text-2xl font-bold">$38.00</p>
+          <p class="font-mono text-sm text-gris-600">★★★★★ (4.8)</p>
+        </div>
+        <p id="producto-descripcion" class="mt-4 font-mono text-base text-tinta">
+          Camiseta de algodón premium con logo DISTRICT. Corte oversized.
+        </p>
+      </div>
+
+      <!-- Selector de tallas -->
+      <div>
+        <p class="font-mono text-xs font-bold uppercase">Tallas</p>
+        <div id="selector-tallas" class="mt-3 flex flex-wrap gap-3">
+          {
+            ["S", "M", "L", "XL"].map((talla, i) => (
+              <button
+                type="button"
+                data-talla={talla}
+                class:list={[
+                  "rounded-lg border border-borde px-4 py-2 font-mono text-sm font-bold transition",
+                  i === 1 ? "bg-acento text-tinta" : "bg-hueso text-tinta hover:bg-hueso-claro",
+                ]}
+              >
+                {talla}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Cantidad -->
+      <div>
+        <p class="font-mono text-xs font-bold uppercase">Cantidad</p>
+        <div class="mt-3 inline-flex items-center rounded-lg border border-borde">
+          <button
+            id="btn-menos"
+            type="button"
+            class="px-4 py-2 font-mono text-base font-bold hover:bg-hueso-claro"
+          >
+            -
+          </button>
+          <span id="cantidad-valor" class="px-5 py-2 font-mono text-sm font-bold">1</span>
+          <button
+            id="btn-mas"
+            type="button"
+            class="px-4 py-2 font-mono text-base font-bold hover:bg-hueso-claro"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- Botón Agregar al carrito -->
+      <div class="space-y-3">
+        <button
+          id="btn-agregar-detalle"
+          type="button"
+          class="w-full rounded-lg border border-borde bg-acento px-6 py-4 font-sans text-sm font-bold text-tinta uppercase transition hover:bg-acento-oscuro"
+        >
+          Agregar al carrito
+        </button>
+
+        <div
+          id="confirmacion-detalle"
+          class="hidden items-center justify-between gap-4 rounded-lg border border-borde bg-acento-oscuro px-4 py-3 font-mono text-xs font-bold text-tinta"
+        >
+          <span id="confirmacion-detalle-texto">Agregado al carrito.</span>
+          <a href="/carrito" class="underline underline-offset-4">Ir al carrito →</a>
+        </div>
+      </div>
+
+      <!-- 3 Desplegables -->
+      <div class="divide-y divide-borde border-y border-borde">
+        <details class="py-4" open>
+          <summary class="cursor-pointer font-sans text-sm font-bold uppercase">
+            DESCRIPCIÓN
+          </summary>
+          <div class="mt-3 space-y-2 font-mono text-xs leading-relaxed text-tinta">
+            <p>
+              La DISTRICT Logo Tee es una camiseta masculina de estilo urbano, diseñada para
+              quienes buscan comodidad y personalidad en sus outfits. Cuenta con un corte oversized y
+              un diseño minimalista con el logotipo de DISTRICT.
+            </p>
+            <ul class="list-disc pl-5">
+              <li>Material: algodón.</li>
+              <li>Corte: oversized.</li>
+              <li>Color: negro.</li>
+              <li>Tallas: S, M, L y XL.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="py-4">
+          <summary class="cursor-pointer font-sans text-sm font-bold uppercase">
+            ENVÍOS Y DEVOLUCIONES
+          </summary>
+          <div class="mt-3 space-y-2 font-mono text-xs leading-relaxed text-tinta">
+            <p>
+              Realizamos envíos a las diferentes ciudades del Ecuador. Los tiempos y costos de
+              entrega se informarán durante el proceso de compra.
+            </p>
+            <p>
+              Si tu producto presenta algún inconveniente, podrás comunicarte con nuestro equipo de
+              atención al cliente para recibir asistencia con tu solicitud de cambio o devolución,
+              de acuerdo con las políticas de la marca.
+            </p>
+          </div>
+        </details>
+
+        <details class="py-4">
+          <summary class="cursor-pointer font-sans text-sm font-bold uppercase">
+            GUÍA DE TALLAS
+          </summary>
+          <div class="mt-3 space-y-2 font-mono text-xs leading-relaxed text-tinta">
+            <p>Consulta las medidas antes de seleccionar tu talla.</p>
+            <ul class="list-disc pl-5">
+              <li>S: talla pequeña.</li>
+              <li>M: talla mediana.</li>
+              <li>L: talla grande.</li>
+              <li>XL: talla extra grande.</li>
+            </ul>
+            <p>Recomendamos revisar las medidas específicas de cada prenda antes de realizar la compra.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</Seccion>
+
+<script>
+  import { agregarAlCarrito } from "../scripts/carrito";
+
+  const wrapper = document.getElementById("detalle-wrapper");
+  const catalogo = JSON.parse(wrapper?.dataset.catalogo ?? "[]");
+  const params = new URLSearchParams(window.location.search);
+  const idParam = params.get("id") ?? "playera-logo-tee";
+  const actual = catalogo.find((p: any) => p.id === idParam) ?? catalogo[0];
+
+  const nombreEl = document.getElementById("producto-nombre");
+  const precioEl = document.getElementById("producto-precio");
+  const descEl = document.getElementById("producto-descripcion");
+  const imgPrincipal = document.getElementById("imagen-principal") as HTMLImageElement | null;
+
+  if (actual) {
+    if (nombreEl) nombreEl.textContent = actual.nombre;
+    if (precioEl) precioEl.textContent = `$${Number(actual.precio).toFixed(2)}`;
+    if (descEl) descEl.textContent = actual.descripcion;
+    if (imgPrincipal) {
+      imgPrincipal.src = actual.imagenSrc;
+      imgPrincipal.alt = actual.alt;
+    }
+  }
+
+  document.querySelectorAll("[data-miniatura]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const el = btn as HTMLElement;
+      if (imgPrincipal && el.dataset.src) {
+        imgPrincipal.src = el.dataset.src;
+        imgPrincipal.alt = el.dataset.alt ?? "";
+      }
+    });
+  });
+
+  let tallaSeleccionada = "M";
+  const botonesTalla = document.querySelectorAll("[data-talla]");
+  botonesTalla.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tallaSeleccionada = (btn as HTMLElement).dataset.talla ?? "M";
+      botonesTalla.forEach((b) => {
+        b.classList.remove("bg-acento");
+        b.classList.add("bg-hueso");
+      });
+      btn.classList.remove("bg-hueso");
+      btn.classList.add("bg-acento");
+    });
+  });
+
+  let cantidad = 1;
+  const cantidadEl = document.getElementById("cantidad-valor");
+  document.getElementById("btn-menos")?.addEventListener("click", () => {
+    if (cantidad > 1) cantidad -= 1;
+    if (cantidadEl) cantidadEl.textContent = String(cantidad);
+  });
+  document.getElementById("btn-mas")?.addEventListener("click", () => {
+    cantidad += 1;
+    if (cantidadEl) cantidadEl.textContent = String(cantidad);
+  });
+
+  const confirmacion = document.getElementById("confirmacion-detalle");
+  const confirmacionTexto = document.getElementById("confirmacion-detalle-texto");
+
+  document.getElementById("btn-agregar-detalle")?.addEventListener("click", () => {
+    if (!actual) return;
+    agregarAlCarrito({
+      id: actual.id,
+      nombre: actual.nombre,
+      precio: Number(actual.precio),
+      talla: tallaSeleccionada,
+      cantidad,
+      imagenSrc: actual.imagenSrc,
+      alt: actual.alt,
+    });
+
+    if (confirmacion && confirmacionTexto) {
+      confirmacionTexto.textContent = `${cantidad} × ${actual.nombre} (Talla ${tallaSeleccionada}) agregado al carrito.`;
+      confirmacion.classList.remove("hidden");
+      confirmacion.classList.add("flex");
+    }
+  });
+</script>

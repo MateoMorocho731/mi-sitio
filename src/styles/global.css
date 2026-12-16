@@ -1,0 +1,87 @@
+/*
+  Hoja de estilos global.
+  Tokens de diseño de DISTRICT: tipografías locales, paleta de 7 colores y forma.
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales (desde public/fonts/)
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/Titulos.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inconsolata";
+  src: url("/fonts/Textos.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño (Paleta DISTRICT)
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+
+  --color-hueso: #ffffff; /* fondo principal */
+  --color-hueso-claro: #c8d1d9; /* superficie: tarjetas y bloques destacados */
+  --color-tinta: #000000; /* texto principal y texto sobre marca */
+  --color-gris-200: #c8d1d9;
+  --color-gris-400: #7636de;
+  --color-gris-600: #0644fb; /* texto-suave: etiquetas y enlaces secundarios */
+  --color-gris-800: #000000;
+  --color-borde: #7636de; /* líneas y bordes */
+  --color-acento: #fd4703; /* marca: botones y resaltados */
+  --color-acento-oscuro: #bef436; /* hover sobre marca (con texto negro) */
+
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inconsolata", ui-monospace, monospace;
+
+  --shadow-duro: none;
+  --shadow-duro-lg: none;
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    @apply bg-hueso font-sans text-tinta antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-acento text-tinta;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}

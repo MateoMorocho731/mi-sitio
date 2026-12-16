@@ -1,0 +1,27 @@
+---
+/*
+  Sección SobreMi: presenta la marca DISTRICT con foto y descripción propias.
+*/
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import foto1 from "../assets/foto1.jpg";
+---
+
+<Seccion id="sobre-mi" etiqueta="02" titulo="Sobre DISTRICT">
+  <div class="grid gap-8 md:grid-cols-2 md:items-center">
+    <div data-revelar>
+      <Image
+        src={foto1}
+        alt="ropa urbana"
+        class="w-full border-3 border-tinta object-cover shadow-duro"
+      />
+    </div>
+
+    <div class="space-y-6" data-revelar>
+      <p class="font-mono text-base leading-relaxed text-gris-800 md:text-lg">
+        DISTRICT nace de la cultura urbana y de la libertad de vestir sin seguir reglas. Creamos
+        prendas para quienes buscan expresar su personalidad a través de su estilo.
+      </p>
+    </div>
+  </div>
+</Seccion>

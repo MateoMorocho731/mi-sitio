@@ -1,0 +1,74 @@
+---
+/*
+  Sección Categorías de Inicio: cada tarjeta filtra directamente en /tienda.
+*/
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import playeraImg from "../assets/playera.jpg";
+import hoodieImg from "../assets/hoodie.jpg";
+import pantalonImg from "../assets/pantalon.jpg";
+import gorraImg from "../assets/gorra.jpg";
+
+const categorias = [
+  {
+    nombre: "Playeras",
+    descripcion: "Diseños urbanos para todos los días.",
+    href: "/tienda?subcategoria=Playeras",
+    imagen: playeraImg,
+    alt: "Camiseta negra DISTRICT de estilo oversized",
+  },
+  {
+    nombre: "Hoodies",
+    descripcion: "Comodidad con actitud.",
+    href: "/tienda?subcategoria=Hoodies",
+    imagen: hoodieImg,
+    alt: "Hoodie negro masculino con diseño urbano",
+  },
+  {
+    nombre: "Pantalones",
+    descripcion: "Encuentra tu estilo.",
+    href: "/tienda?subcategoria=Pantalones",
+    imagen: pantalonImg,
+    alt: "Pantalón negro de estilo streetwear",
+  },
+  {
+    nombre: "Accesorios",
+    descripcion: "Los detalles hacen la diferencia.",
+    href: "/tienda?subcategoria=Accesorios",
+    imagen: gorraImg,
+    alt: "Gorra negra con logotipo DISTRICT",
+  },
+];
+---
+
+<Seccion id="categorias">
+  <div class="flex items-baseline justify-between gap-4" data-revelar>
+    <h2 class="text-3xl font-bold tracking-tight md:text-5xl">Categorías</h2>
+    <a
+      href="/tienda"
+      class="font-mono text-sm font-bold text-gris-600 underline-offset-4 transition hover:underline"
+    >
+      Ver todo →
+    </a>
+  </div>
+
+  <ul class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4" data-revelar-cascada>
+    {
+      categorias.map((categoria) => (
+        <li class="group flex flex-col">
+          <a href={categoria.href} class="block">
+            <div class="aspect-square overflow-hidden rounded-lg border border-borde bg-hueso-claro p-4 transition group-hover:opacity-90">
+              <Image
+                src={categoria.imagen}
+                alt={categoria.alt}
+                class="h-full w-full object-contain"
+              />
+            </div>
+            <h3 class="mt-4 text-center text-lg font-bold">{categoria.nombre}</h3>
+            <p class="mt-1 text-center font-mono text-xs text-gris-600">{categoria.descripcion}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Seccion>

@@ -1,0 +1,305 @@
+---
+import Seccion from "./ui/Seccion.astro";
+import playeraImg from "../assets/playera.jpg";
+import hoodieImg from "../assets/hoodie.jpg";
+
+const iniciales = [
+  {
+    id: "playera-logo-tee",
+    nombre: "Playera Logo Tee",
+    precio: 38,
+    talla: "M",
+    cantidad: 1,
+    imagenSrc: playeraImg.src,
+    alt: "Camiseta negra DISTRICT Logo Tee.",
+  },
+  {
+    id: "hoodie-essential",
+    nombre: "Hoodie Essential",
+    precio: 88,
+    talla: "L",
+    cantidad: 1,
+    imagenSrc: hoodieImg.src,
+    alt: "Hoodie negro DISTRICT Essential.",
+  },
+];
+---
+
+<Seccion id="resumen-compra" etiqueta="Carrito">
+  <h1 class="text-4xl font-bold tracking-tight md:text-5xl">YOUR BAG – Resumen de compra.</h1>
+
+  <div
+    id="carrito-app"
+    data-iniciales={JSON.stringify(iniciales)}
+    class="mt-10 space-y-8"
+  >
+    <div id="lista-carrito" class="space-y-4"></div>
+
+    <div
+      id="carrito-vacio"
+      class="hidden rounded-lg border border-borde bg-hueso-claro p-8 text-center"
+    >
+      <p class="font-mono text-base text-tinta">Tu carrito está vacío.</p>
+      <a
+        href="/tienda"
+        class="mt-4 inline-block rounded-lg border border-borde bg-acento px-6 py-3 font-sans text-sm font-bold text-tinta uppercase transition hover:bg-acento-oscuro"
+      >
+        Ir a la tienda
+      </a>
+    </div>
+
+    <div id="resumen-totales" class="rounded-lg border border-borde bg-hueso-claro p-6">
+      <div class="space-y-3 font-mono text-sm">
+        <div class="flex items-center justify-between">
+          <span>Subtotal</span>
+          <span id="valor-subtotal" class="font-bold">$126.00</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>Envío</span>
+          <span class="font-bold">Gratis</span>
+        </div>
+        <div class="flex items-center justify-between border-t border-borde pt-3 font-sans text-xl font-bold">
+          <span>Total</span>
+          <span id="valor-total">$126.00</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-3">
+        <button
+          id="btn-proceder-pago"
+          type="button"
+          class="w-full rounded-lg border border-borde bg-acento px-6 py-4 font-sans text-sm font-bold text-tinta uppercase transition hover:bg-acento-oscuro"
+        >
+          Proceder al pago →
+        </button>
+
+        <a
+          href="/tienda"
+          class="text-center font-mono text-sm font-bold text-gris-600 underline-offset-4 hover:underline"
+        >
+          Seguir comprando
+        </a>
+      </div>
+    </div>
+
+    <!-- Paso de pago / Checkout integrado -->
+    <div id="panel-checkout" class="hidden rounded-lg border border-borde bg-hueso p-6">
+      <h2 class="text-2xl font-bold">Finalizar compra</h2>
+      <p class="mt-1 font-mono text-xs text-gris-600">
+        Completa tus datos de envío en Ecuador para confirmar tu pedido.
+      </p>
+
+      <form id="form-checkout" class="mt-6 grid gap-4 md:grid-cols-2">
+        <div>
+          <label for="chk-nombre" class="block font-mono text-xs font-bold uppercase">
+            Nombre completo
+          </label>
+          <input
+            id="chk-nombre"
+            type="text"
+            required
+            class="mt-1.5 w-full rounded-lg border border-borde bg-hueso px-4 py-2.5 font-mono text-sm text-tinta"
+          />
+        </div>
+
+        <div>
+          <label for="chk-correo" class="block font-mono text-xs font-bold uppercase">
+            Correo electrónico
+          </label>
+          <input
+            id="chk-correo"
+            type="email"
+            required
+            class="mt-1.5 w-full rounded-lg border border-borde bg-hueso px-4 py-2.5 font-mono text-sm text-tinta"
+          />
+        </div>
+
+        <div>
+          <label for="chk-ciudad" class="block font-mono text-xs font-bold uppercase">
+            Ciudad (Ecuador)
+          </label>
+          <input
+            id="chk-ciudad"
+            type="text"
+            required
+            placeholder="Quito / Guayaquil / Cuenca..."
+            class="mt-1.5 w-full rounded-lg border border-borde bg-hueso px-4 py-2.5 font-mono text-sm text-tinta"
+          />
+        </div>
+
+        <div>
+          <label for="chk-direccion" class="block font-mono text-xs font-bold uppercase">
+            Dirección de entrega
+          </label>
+          <input
+            id="chk-direccion"
+            type="text"
+            required
+            class="mt-1.5 w-full rounded-lg border border-borde bg-hueso px-4 py-2.5 font-mono text-sm text-tinta"
+          />
+        </div>
+
+        <div class="md:col-span-2">
+          <button
+            type="submit"
+            class="w-full rounded-lg border border-borde bg-acento px-6 py-4 font-sans text-sm font-bold text-tinta uppercase transition hover:bg-acento-oscuro"
+          >
+            Confirmar pedido
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      id="pedido-confirmado"
+      class="hidden rounded-lg border border-borde bg-acento-oscuro p-6 text-tinta"
+    >
+      <h2 class="text-2xl font-bold">¡Pedido confirmado!</h2>
+      <p id="pedido-codigo" class="mt-2 font-mono text-sm font-bold"></p>
+      <p class="mt-1 font-mono text-xs">
+        Gracias por comprar en DISTRICT®. Recibirás los detalles de envío en tu correo.
+      </p>
+      <a
+        href="/tienda"
+        class="mt-4 inline-block rounded-lg border border-borde bg-hueso px-5 py-2.5 font-sans text-xs font-bold text-tinta uppercase"
+      >
+        Volver a la tienda
+      </a>
+    </div>
+  </div>
+</Seccion>
+
+<script>
+  import { leerCarrito, guardarCarrito, type ItemCarrito } from "../scripts/carrito";
+
+  const app = document.getElementById("carrito-app");
+  const iniciales: ItemCarrito[] = JSON.parse(app?.dataset.iniciales ?? "[]");
+  const listaEl = document.getElementById("lista-carrito");
+  const vacioEl = document.getElementById("carrito-vacio");
+  const resumenEl = document.getElementById("resumen-totales");
+  const subtotalEl = document.getElementById("valor-subtotal");
+  const totalEl = document.getElementById("valor-total");
+  const panelCheckout = document.getElementById("panel-checkout");
+  const pedidoConfirmado = document.getElementById("pedido-confirmado");
+  const pedidoCodigo = document.getElementById("pedido-codigo");
+
+  function renderizar() {
+    const items = leerCarrito(iniciales);
+    if (!listaEl) return;
+
+    listaEl.innerHTML = "";
+
+    if (items.length === 0) {
+      vacioEl?.classList.remove("hidden");
+      resumenEl?.classList.add("hidden");
+      panelCheckout?.classList.add("hidden");
+      return;
+    }
+
+    vacioEl?.classList.add("hidden");
+    resumenEl?.classList.remove("hidden");
+
+    let subtotal = 0;
+
+    items.forEach((item, index) => {
+      const totalItem = item.precio * item.cantidad;
+      subtotal += totalItem;
+
+      const fila = document.createElement("div");
+      fila.className =
+        "flex flex-col gap-4 rounded-lg border border-borde bg-hueso p-4 sm:flex-row sm:items-center sm:justify-between";
+
+      fila.innerHTML = `
+        <div class="flex items-center gap-4">
+          <img
+            src="${item.imagenSrc}"
+            alt="${item.alt}"
+            class="h-20 w-20 rounded-lg border border-borde bg-hueso-claro object-contain p-2"
+          />
+          <div>
+            <h2 class="text-base font-bold">${item.nombre}</h2>
+            <p class="font-mono text-xs text-gris-600">Talla: ${item.talla}</p>
+            <p class="mt-1 font-mono text-xs">$${item.precio.toFixed(2)} c/u</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4 sm:justify-end">
+          <div class="inline-flex items-center rounded-lg border border-borde">
+            <button type="button" data-restar="${index}" class="px-3 py-1.5 font-mono text-sm font-bold hover:bg-hueso-claro">-</button>
+            <span class="px-3 py-1.5 font-mono text-sm font-bold">${item.cantidad}</span>
+            <button type="button" data-sumar="${index}" class="px-3 py-1.5 font-mono text-sm font-bold hover:bg-hueso-claro">+</button>
+          </div>
+
+          <p class="min-w-20 text-right font-sans text-base font-bold">$${totalItem.toFixed(2)}</p>
+
+          <button type="button" data-eliminar="${index}" class="rounded-lg border border-borde px-3 py-1.5 font-mono text-xs font-bold hover:bg-hueso-claro">
+            Eliminar
+          </button>
+        </div>
+      `;
+
+      listaEl.appendChild(fila);
+    });
+
+    if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    if (totalEl) totalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+    listaEl.querySelectorAll("[data-sumar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number((btn as HTMLElement).dataset.sumar);
+        const actual = leerCarrito(iniciales);
+        actual[idx].cantidad += 1;
+        guardarCarrito(actual);
+        renderizar();
+      });
+    });
+
+    listaEl.querySelectorAll("[data-restar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number((btn as HTMLElement).dataset.restar);
+        const actual = leerCarrito(iniciales);
+        if (actual[idx].cantidad > 1) {
+          actual[idx].cantidad -= 1;
+        } else {
+          actual.splice(idx, 1);
+        }
+        guardarCarrito(actual);
+        renderizar();
+      });
+    });
+
+    listaEl.querySelectorAll("[data-eliminar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number((btn as HTMLElement).dataset.eliminar);
+        const actual = leerCarrito(iniciales);
+        actual.splice(idx, 1);
+        guardarCarrito(actual);
+        renderizar();
+      });
+    });
+  }
+
+  document.getElementById("btn-proceder-pago")?.addEventListener("click", () => {
+    panelCheckout?.classList.remove("hidden");
+    panelCheckout?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  const formCheckout = document.getElementById("form-checkout") as HTMLFormElement | null;
+  formCheckout?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const codigo = `DST-${Math.floor(100000 + Math.random() * 900000)}`;
+    const nombre = (document.getElementById("chk-nombre") as HTMLInputElement | null)?.value ?? "";
+    const total = totalEl?.textContent ?? "$0.00";
+
+    guardarCarrito([]);
+    renderizar();
+
+    panelCheckout?.classList.add("hidden");
+    pedidoConfirmado?.classList.remove("hidden");
+    if (pedidoCodigo) {
+      pedidoCodigo.textContent = `Orden ${codigo} · ${nombre} · Total pagado: ${total}`;
+    }
+  });
+
+  renderizar();
+</script>

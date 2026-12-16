@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+import hoodieImg from "../assets/hoodie.jpg";
+import playeraImg from "../assets/playera.jpg";
+import campanaImg from "../assets/campana-district.jpg";
+
+const colecciones = [
+  {
+    titulo: "1. OTOÑO / INVIERNO",
+    descripcion:
+      "Prendas pensadas para combinar comodidad y estilo durante los días más fríos.",
+    boton: "EXPLORAR COLECCIÓN",
+    href: "/tienda?coleccion=otono-invierno",
+    imagen: hoodieImg,
+    alt: "Modelo masculino con hoodie y pantalón urbano.",
+  },
+  {
+    titulo: "2. PRIMAVERA / VERANO",
+    descripcion: "Diseños ligeros y versátiles para crear outfits frescos con personalidad.",
+    boton: "EXPLORAR COLECCIÓN",
+    href: "/tienda?coleccion=primavera-verano",
+    imagen: playeraImg,
+    alt: "Modelo masculino con camiseta oversized.",
+  },
+  {
+    titulo: "3. EDICIONES ESPECIALES",
+    descripcion: "Colecciones exclusivas con diseños diferentes para quienes buscan destacar.",
+    boton: "DESCUBRIR EDICIÓN",
+    href: "/tienda?coleccion=ediciones-especiales",
+    imagen: campanaImg,
+    alt: "Campaña de prendas gráficas exclusivas.",
+  },
+];
+---
+
+<Seccion id="colecciones" etiqueta="Colecciones">
+  <div class="space-y-4" data-revelar>
+    <h1 class="text-4xl font-bold tracking-tight md:text-6xl">NEW ARRIVALS</h1>
+    <p class="max-w-2xl font-mono text-base text-gris-600">
+      Descubre las últimas propuestas de DISTRICT. Explora nuestras colecciones y encuentra nuevos
+      diseños inspirados en la cultura urbana y las tendencias streetwear.
+    </p>
+  </div>
+
+  <div class="mt-12 grid gap-8 md:grid-cols-3" data-revelar-cascada>
+    {
+      colecciones.map((col) => (
+        <article class="flex flex-col justify-between overflow-hidden rounded-lg border border-borde bg-hueso">
+          <div>
+            <div class="aspect-square border-b border-borde bg-hueso-claro p-4">
+              <Image src={col.imagen} alt={col.alt} class="h-full w-full object-cover" />
+            </div>
+            <div class="p-6">
+              <h2 class="text-xl font-bold">{col.titulo}</h2>
+              <p class="mt-3 font-mono text-sm text-tinta">{col.descripcion}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <Boton href={col.href}>{col.boton}</Boton>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Seccion>
